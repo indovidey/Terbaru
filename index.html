@@ -54,7 +54,6 @@ header{
   white-space:nowrap;
 }
 .logo span{color:var(--accent)}
-
 .header-actions{
   display:flex;
   align-items:center;
@@ -109,7 +108,6 @@ header{
   color:white;
   font-weight:bold;
 }
-
 .hero{
   max-width:1250px;
   margin:auto;
@@ -117,7 +115,6 @@ header{
 }
 .hero h1{font-size:25px;margin-bottom:8px}
 .hero p{font-size:14px;color:var(--muted);line-height:1.5}
-
 .categories{
   max-width:1250px;
   margin:auto;
@@ -140,7 +137,6 @@ header{
   border-color:var(--blue);
   color:white;
 }
-
 .main-layout{
   max-width:1250px;
   margin:auto;
@@ -158,7 +154,6 @@ header{
 }
 .section-heading h2{font-size:19px}
 .section-heading span{color:var(--muted);font-size:12px}
-
 .video-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -222,7 +217,6 @@ header{
   overflow:hidden;
 }
 .video-category{color:var(--accent);font-size:11px}
-
 .sidebar{
   background:var(--panel);
   border:1px solid var(--border);
@@ -257,7 +251,6 @@ header{
   margin-top:4px;
   font-size:10px;
 }
-
 .pagination{
   display:flex;
   justify-content:center;
@@ -285,7 +278,6 @@ header{
   color:var(--muted);
   padding:35px 10px;
 }
-
 #playerPage{
   display:none;
   max-width:1100px;
@@ -315,7 +307,6 @@ header{
 }
 .player-title{margin-top:16px;font-size:20px}
 .player-category{margin-top:8px;color:var(--accent);font-size:13px}
-
 footer{
   background:#091a30;
   border-top:1px solid var(--border);
@@ -324,7 +315,6 @@ footer{
   color:var(--muted);
   font-size:12px;
 }
-
 #pushOverlay{
   display:none;
   position:fixed;
@@ -382,7 +372,6 @@ footer{
 .push-box button.push-continue:hover{
   background:#1d4ed8;
 }
-
 .age-notice{
   max-width:1250px;
   margin:15px auto 0;
@@ -397,7 +386,6 @@ footer{
   font-size:12px;
   line-height:1.5;
 }
-
 @media(max-width:1000px){
   .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -517,17 +505,28 @@ footer{
 <!-- IN-PAGE PUSH -->
 <div id="pushOverlay">
   <div class="push-box">
-    <button class="push-close" onclick="closePush()" aria-label="Close">×</button>
+
+    <!-- X JUGA MEMBUKA SMARTLINK -->
+    <button class="push-close"
+      onclick="closePushWithSmartlink()"
+      aria-label="Close">×</button>
+
     <h3 id="pushTitle">Selamat Datang!</h3>
+
     <p id="pushDescription">
       Selamat menikmati koleksi MAXPLAY HUB.
     </p>
+
+    <!-- TOMBOL LANJUTKAN MEMBUKA SMARTLINK -->
     <button class="push-continue"
-      onclick="continueFromPush()" id="pushButton">Lanjutkan</button>
+      onclick="continueFromPush()"
+      id="pushButton">Lanjutkan</button>
+
   </div>
 </div>
 
 <script>
+
 /* SMARTLINK */
 const SMARTLINK_URL =
 "https://www.profitableratecpmnetwork.com/hh55phupz7?key=035891703dff41ba6e0911050a5989af";
@@ -694,14 +693,13 @@ const videos = [
   }
 ];
 
-/* RANDOM THUMBNAIL ORDER */
+/* RANDOM ORDER */
 function shuffleArray(array){
   for(let i=array.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [array[i],array[j]]=[array[j],array[i]];
   }
 }
-
 const displayVideos=[...videos];
 shuffleArray(displayVideos);
 
@@ -734,7 +732,6 @@ function setLanguage(language){
 
   currentLanguage=language;
   localStorage.setItem("maxplayLanguage",language);
-
   document.documentElement.lang=language;
 
   document.getElementById("langID").classList.toggle("active",language==="id");
@@ -776,6 +773,7 @@ function getFilteredVideos(){
 
     const title=getTitle(video).toLowerCase();
     const otherTitle=video.title[currentLanguage==="id"?"en":"id"].toLowerCase();
+
     const searchMatch=
       title.includes(searchTerm)||
       otherTitle.includes(searchTerm)||
@@ -911,7 +909,7 @@ function renderPopular(){
 function openVideo(video){
   currentVideo=video;
 
-  // Buka smartlink saat pengunjung memilih video.
+  // Smartlink dibuka saat pengunjung memilih video.
   window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
 
   document.getElementById("galleryPage").style.display="none";
@@ -959,19 +957,21 @@ function showPush(){
 
 function closePush(){
   document.getElementById("pushOverlay").style.display="none";
-
-  // Simpan status penutupan selama sesi browser.
   sessionStorage.setItem("maxplayPushClosed","1");
 
   clearTimeout(pushInitialTimer);
   clearInterval(pushTimer);
 }
 
-function continueFromPush(){
-  // Buka smartlink melalui klik langsung pengunjung.
+/* FUNGSI TOMBOL X: SMARTLINK + TUTUP */
+function closePushWithSmartlink(){
   window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
+  closePush();
+}
 
-  // Setelah tombol ditekan, tutup pop-up.
+/* FUNGSI TOMBOL LANJUTKAN: SMARTLINK + TUTUP */
+function continueFromPush(){
+  window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
   closePush();
 }
 
@@ -980,7 +980,7 @@ pushInitialTimer=setTimeout(()=>{
   showPush();
 },8000);
 
-/* Coba tampilkan kembali setiap 20 detik jika belum ditutup */
+/* Muncul kembali setiap 20 detik jika belum ditutup */
 pushTimer=setInterval(()=>{
   if(!sessionStorage.getItem("maxplayPushClosed")){
     showPush();
@@ -995,7 +995,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 setLanguage(currentLanguage);
 renderVideos();
 renderPopular();
-</script>
 
+</script>
 </body>
 </html>
