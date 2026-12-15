@@ -1,364 +1,424 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>MAXPLAY STREAM Premium</title>
-<meta name="description" content="MAXPLAY STREAM - Koleksi video pilihan dengan tampilan premium.">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="MAXPLAY HUB - Adult entertainment video collection">
+<title>MAXPLAY HUB</title>
 
 <style>
 :root{
-  --bg:#080d18;
-  --panel:#101a2b;
-  --gold:#d6ad55;
-  --gold2:#f5d98d;
-  --text:#f5f5f5;
-  --muted:#a7b0c0;
-  --border:rgba(214,173,85,.25);
+  --bg:#071426;
+  --panel:#10243e;
+  --card:#142d4b;
+  --border:#244363;
+  --text:#f1f7ff;
+  --muted:#9bb1ca;
+  --accent:#38bdf8;
+  --blue:#2563eb;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  margin:0;
+  font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
 }
 button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
 header{
-  background:linear-gradient(135deg,#101b30,#050810);
+  background:#091a30;
   border-bottom:1px solid var(--border);
-  padding:18px 14px;
+  position:sticky;
+  top:0;
+  z-index:50;
 }
 .header-inner{
-  max-width:1150px;
+  max-width:1250px;
   margin:auto;
+  padding:14px 18px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:12px;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:10px}
 .logo{
-  width:43px;height:43px;
-  border-radius:12px;
-  background:linear-gradient(135deg,var(--gold2),#9b7025);
-  color:#111;
-  display:grid;
-  place-items:center;
-  font-size:22px;
+  font-size:23px;
   font-weight:900;
+  letter-spacing:1px;
+  white-space:nowrap;
 }
-.brand h1{margin:0;font-size:21px;letter-spacing:1px}
-.brand small{color:var(--gold);font-size:10px;letter-spacing:2px}
-.header-label{
-  color:var(--gold2);
-  border:1px solid var(--border);
-  padding:7px 11px;
-  border-radius:20px;
-  font-size:11px;
-}
-.container{
-  max-width:1150px;
-  margin:auto;
-  padding:18px 14px 35px;
-}
+.logo span{color:var(--accent)}
 
-/* PLAYER DI ATAS */
-.player-section{
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  justify-content:flex-end;
+}
+.language-switch{
+  display:flex;
+  gap:4px;
+  padding:4px;
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:15px;
-  padding:13px;
-  margin-bottom:20px;
-  scroll-margin-top:10px;
-}
-.player-heading{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:center;
-  margin-bottom:12px;
-}
-.player-heading h2{
-  margin:0;
-  font-size:16px;
-  color:var(--gold2);
-}
-.player-heading span{font-size:10px;color:var(--muted)}
-.player-frame{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
-  background:#000;
-  border-radius:10px;
-  overflow:hidden;
-}
-.player-frame iframe{
-  width:100%;
-  height:100%;
-  border:0;
-  display:block;
-}
-.player-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-.action-btn{
-  flex:1;
-  min-width:100px;
-  border:1px solid var(--border);
-  background:#18243a;
-  color:var(--gold2);
-  padding:11px 9px;
   border-radius:8px;
-  cursor:pointer;
-  font-size:12px;
+  flex-shrink:0;
 }
-.action-btn.primary{
-  background:var(--gold);
-  color:#111;
+.language-switch button{
+  padding:8px 10px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
   font-weight:bold;
 }
-.notice{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-  margin-top:12px;
+.language-switch button.active{
+  background:var(--blue);
+  color:white;
 }
-
-/* HERO */
-.hero{
-  background:linear-gradient(120deg,#14233b,#0c1423 65%,#201a10);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:22px 18px;
-  margin-bottom:20px;
-}
-.hero h2{margin:0 0 8px;font-size:23px;color:var(--gold2)}
-.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-.section-title{
+.search-box{
   display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:22px 0 13px;
+  gap:7px;
+  max-width:350px;
+  flex:1;
 }
-.section-title h2{font-size:17px;margin:0}
-.section-title span{color:var(--gold);font-size:11px}
-.search-wrap{margin-bottom:13px}
-.search-wrap input{
+.search-box input{
   width:100%;
-  background:var(--panel);
+  min-width:0;
+  padding:10px 12px;
+  border-radius:7px;
   border:1px solid var(--border);
-  border-radius:10px;
-  padding:13px 14px;
+  background:var(--panel);
   color:white;
   outline:none;
 }
-.search-wrap input:focus{border-color:var(--gold)}
-.tabs{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding-bottom:5px;
-  margin-bottom:16px;
+.search-box input:focus{border-color:var(--accent)}
+.search-box button{
+  padding:10px 14px;
+  border:0;
+  border-radius:7px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
 }
-.tab{
+
+.hero{
+  max-width:1250px;
+  margin:auto;
+  padding:25px 18px 15px;
+}
+.hero h1{font-size:25px;margin-bottom:8px}
+.hero p{font-size:14px;color:var(--muted);line-height:1.5}
+
+.categories{
+  max-width:1250px;
+  margin:auto;
+  padding:12px 18px 18px;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+}
+.category-btn{
+  flex-shrink:0;
   border:1px solid var(--border);
   background:var(--panel);
-  color:var(--muted);
-  padding:9px 14px;
+  color:var(--text);
+  padding:9px 15px;
   border-radius:20px;
-  white-space:nowrap;
-  cursor:pointer;
-  font-size:12px;
+  font-size:13px;
 }
-.tab.active{background:var(--gold);color:#15100a;font-weight:bold}
+.category-btn.active,.category-btn:hover{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white;
+}
 
-/* VIDEO GRID */
+.main-layout{
+  max-width:1250px;
+  margin:auto;
+  padding:0 18px 35px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  gap:22px;
+}
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+  gap:10px;
+}
+.section-heading h2{font-size:19px}
+.section-heading span{color:var(--muted);font-size:12px}
+
 .video-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
+  gap:15px;
 }
 .video-card{
-  background:var(--panel);
+  min-width:0;
+  background:var(--card);
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:10px;
   overflow:hidden;
+  transition:transform .2s,border-color .2s;
   cursor:pointer;
-  transition:.2s;
 }
-.video-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.thumb{
+.video-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+.thumb-wrap{
   position:relative;
   aspect-ratio:16/10;
   overflow:hidden;
-  background:#172235;
+  background:#0b1c33;
 }
-.thumb img{
+.thumb-wrap img{
   width:100%;
   height:100%;
-  object-fit:cover;
   display:block;
-  transition:.3s;
+  object-fit:cover;
+  transition:transform .3s;
 }
-.video-card:hover .thumb img{transform:scale(1.04)}
+.video-card:hover .thumb-wrap img{transform:scale(1.05)}
 .play-icon{
   position:absolute;
   inset:0;
-  display:grid;
-  place-items:center;
-  background:rgba(0,0,0,.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.18);
 }
 .play-icon span{
-  width:43px;height:43px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  padding-left:3px;
-  background:rgba(214,173,85,.92);
-  color:#111;
-  font-size:19px;
-}
-.video-info{padding:10px}
-.video-info h3{
-  font-size:12px;
-  line-height:1.45;
-  margin:0 0 7px;
-  min-height:35px;
-}
-.video-meta{
+  width:43px;
+  height:43px;
   display:flex;
-  justify-content:space-between;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:rgba(37,99,235,.92);
+  color:white;
+  font-size:19px;
+  padding-left:3px;
+}
+.video-info{padding:11px}
+.video-info h3{
+  font-size:13px;
+  line-height:1.45;
+  margin-bottom:7px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.video-category{color:var(--accent);font-size:11px}
+
+.sidebar{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  height:fit-content;
+}
+.sidebar h3{font-size:16px;margin-bottom:14px}
+.popular-item{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:13px;
+  cursor:pointer;
+}
+.popular-item img{
+  width:82px;
+  height:58px;
+  object-fit:cover;
+  border-radius:6px;
+  background:#071426;
+}
+.popular-item div{min-width:0}
+.popular-item strong{
+  display:block;
+  font-size:12px;
+  line-height:1.4;
+}
+.popular-item small{
+  display:block;
   color:var(--muted);
+  margin-top:4px;
   font-size:10px;
 }
-.video-meta b{color:var(--gold)}
-.empty{
-  display:none;
-  text-align:center;
-  color:var(--muted);
-  padding:35px 10px;
-}
+
 .pagination{
   display:flex;
   justify-content:center;
   align-items:center;
   gap:7px;
-  margin:22px 0;
+  margin-top:25px;
   flex-wrap:wrap;
 }
-.page-btn{
+.pagination button{
+  min-width:36px;
+  padding:9px 12px;
   border:1px solid var(--border);
   background:var(--panel);
-  color:white;
-  padding:9px 13px;
-  border-radius:8px;
-  cursor:pointer;
+  color:var(--text);
+  border-radius:6px;
 }
-.page-btn.active{background:var(--gold);color:#111;font-weight:bold}
-.page-btn:disabled{opacity:.35;cursor:not-allowed}
-footer{
+.pagination button.active,.pagination button:hover{
+  background:var(--blue);
+  border-color:var(--blue);
+}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.empty-message{
+  grid-column:1/-1;
   text-align:center;
-  border-top:1px solid var(--border);
   color:var(--muted);
-  padding:22px 12px;
-  font-size:11px;
-  line-height:1.8;
-  margin-top:30px;
+  padding:35px 10px;
 }
-footer strong{color:var(--gold)}
 
-/* POPUP PENAWARAN */
-.push-overlay{
+#playerPage{
+  display:none;
+  max-width:1100px;
+  margin:25px auto 45px;
+  padding:0 18px;
+}
+.back-btn{
+  padding:10px 15px;
+  background:var(--blue);
+  border:0;
+  border-radius:7px;
+  color:white;
+  margin-bottom:17px;
+  font-weight:bold;
+}
+.player-container{
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  aspect-ratio:16/9;
+}
+.player-container iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+.player-title{margin-top:16px;font-size:20px}
+.player-category{margin-top:8px;color:var(--accent);font-size:13px}
+
+footer{
+  background:#091a30;
+  border-top:1px solid var(--border);
+  padding:22px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+#pushOverlay{
+  display:none;
   position:fixed;
   inset:0;
-  z-index:99999;
-  display:none;
+  z-index:1000;
+  background:rgba(0,0,0,.78);
   align-items:center;
   justify-content:center;
-  padding:18px;
-  background:rgba(0,0,0,.76);
+  padding:20px;
 }
-.push-overlay.show{display:flex}
 .push-box{
-  width:100%;
-  max-width:360px;
   position:relative;
-  background:linear-gradient(145deg,#17243a,#090e18);
-  border:1px solid var(--gold);
-  border-radius:17px;
-  padding:25px 20px 20px;
-  text-align:center;
-  box-shadow:0 15px 60px rgba(0,0,0,.7);
-}
-.push-close{
-  position:absolute;
-  top:9px;
-  right:12px;
-  border:0;
-  background:transparent;
-  color:white;
-  font-size:25px;
-  cursor:pointer;
-}
-.push-icon{
-  width:53px;height:53px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  margin:0 auto 13px;
-  background:linear-gradient(135deg,var(--gold2),#9b7025);
-  color:#111;
-  font-size:24px;
-}
-.push-box h3{color:var(--gold2);font-size:19px;margin:0 0 9px}
-.push-box p{
-  color:#c2c9d4;
-  font-size:12px;
-  line-height:1.6;
-  margin:0 0 17px;
-}
-.offer-btn{
   width:100%;
-  padding:13px;
+  max-width:350px;
+  padding:25px;
+  text-align:center;
+  background:#10243e;
+  border:1px solid var(--border);
+  border-radius:13px;
+  box-shadow:0 15px 50px rgba(0,0,0,.45);
+  animation:pushAppear .25s ease;
+}
+@keyframes pushAppear{
+  from{opacity:0;transform:translateY(15px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.push-box h3{margin-bottom:10px}
+.push-box p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+.push-box button{
   border:0;
-  border-radius:9px;
-  background:linear-gradient(135deg,var(--gold2),#b48635);
-  color:#15100a;
+  border-radius:7px;
+  background:var(--blue);
+  color:white;
+  padding:10px 20px;
   font-weight:bold;
-  cursor:pointer;
 }
-.push-note{
-  display:block;
-  color:#8792a4;
-  font-size:10px;
-  margin-top:12px;
+.push-box button.push-close{
+  position:absolute;
+  top:8px;
+  right:11px;
+  background:transparent!important;
+  padding:4px 8px!important;
+  font-size:20px;
 }
-.push-counter{
-  color:var(--gold);
-  font-size:10px;
-  margin-top:10px;
+.push-box button.push-continue{
+  width:100%;
+  padding:12px 20px;
+  background:var(--blue);
+}
+.push-box button.push-continue:hover{
+  background:#1d4ed8;
 }
 
-@media(max-width:850px){
+.age-notice{
+  max-width:1250px;
+  margin:15px auto 0;
+  padding:0 18px;
+}
+.age-notice div{
+  border:1px solid #754b32;
+  background:#291c19;
+  color:#ffd6b5;
+  padding:10px 13px;
+  border-radius:7px;
+  font-size:12px;
+  line-height:1.5;
+}
+
+@media(max-width:1000px){
   .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:600px){
-  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .brand h1{font-size:17px}
-  .header-label{font-size:9px}
-  .hero h2{font-size:20px}
-  .container{padding-left:11px;padding-right:11px}
+@media(max-width:760px){
+  .main-layout{grid-template-columns:1fr}
+  .sidebar{margin-top:5px}
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .header-inner{gap:12px}
+  .logo{font-size:21px}
+  .header-actions{
+    flex-basis:100%;
+    order:2;
+    justify-content:space-between;
+  }
+  .search-box{max-width:none}
 }
-@media(max-width:350px){
-  .video-grid{gap:7px}
+@media(max-width:380px){
+  .header-actions{flex-wrap:wrap}
+  .search-box{flex-basis:100%;order:2}
   .video-info{padding:8px}
-  .video-info h3{font-size:11px}
+  .video-info h3{font-size:12px}
 }
 </style>
 </head>
@@ -367,366 +427,575 @@ footer strong{color:var(--gold)}
 
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <div class="logo">M</div>
-      <div>
-        <h1>MAXPLAY STREAM</h1>
-        <small>PREMIUM VIDEO GALLERY</small>
+    <a href="#" class="logo" onclick="showGallery();return false;">
+      MAXPLAY <span>HUB</span>
+    </a>
+
+    <div class="header-actions">
+      <div class="language-switch">
+        <button id="langID" class="active" onclick="setLanguage('id')">🇮🇩 ID</button>
+        <button id="langEN" onclick="setLanguage('en')">🇬🇧 EN</button>
       </div>
+
+      <form class="search-box" onsubmit="searchVideos(event)">
+        <input type="search" id="searchInput" placeholder="Cari video...">
+        <button type="submit" id="searchButton">Cari</button>
+      </form>
     </div>
-    <div class="header-label">✦ PREMIUM ACCESS</div>
   </div>
 </header>
 
-<main class="container">
+<div class="age-notice">
+  <div id="ageNotice">
+    18+ | Konten ini ditujukan khusus untuk pengunjung dewasa berusia 18 tahun ke atas.
+  </div>
+</div>
 
-  <!-- PLAYER SELALU DI ATAS -->
-  <section class="player-section" id="playerBox">
-    <div class="player-heading">
-      <h2 id="playerTitle">Pilih Video untuk Diputar</h2>
-      <span id="playerNumber">MAXPLAY PLAYER</span>
-    </div>
-
-    <div class="player-frame" id="playerFrame">
-      <iframe
-        id="videoPlayer"
-        src="about:blank"
-        title="MAXPLAY Video Player"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
-
-    <div class="player-actions">
-      <button class="action-btn" onclick="shareVideo()">↗ Bagikan</button>
-      <button class="action-btn" onclick="openVideo()">▶ Buka Video</button>
-      <button class="action-btn primary" onclick="fullscreenPlayer()">⛶ Layar Penuh</button>
-    </div>
-
-    <p class="notice">
-      Pemutar video disediakan melalui layanan pihak ketiga. Ketersediaan dan pemutaran video mengikuti layanan penyedia.
-    </p>
-  </section>
-
-  <section class="hero">
-    <h2>Selamat Datang di MAXPLAY</h2>
-    <p></p>
-  </section>
-
-  <div class="section-title">
-    <h2>✦ Koleksi Video</h2>
-    <span id="totalVideos">VIDEO</span>
+<section id="galleryPage">
+  <div class="hero">
+    <h1 id="heroTitle">MAXPLAY HUB</h1>
+    <p id="heroDescription">Koleksi video hiburan dewasa pilihan.</p>
   </div>
 
-  <div class="search-wrap">
-    <input type="search" id="searchInput" placeholder="Cari judul video...">
+  <nav class="categories" id="categoryButtons">
+    <button class="category-btn active" data-category="all"
+      onclick="filterCategory('all',this)">Semua</button>
+    <button class="category-btn" data-category="story"
+      onclick="filterCategory('story',this)">Cerita Dewasa</button>
+    <button class="category-btn" data-category="affair"
+      onclick="filterCategory('affair',this)">Perselingkuhan</button>
+    <button class="category-btn" data-category="neighbor"
+      onclick="filterCategory('neighbor',this)">Tetangga</button>
+    <button class="category-btn" data-category="fantasy"
+      onclick="filterCategory('fantasy',this)">Fantasi</button>
+    <button class="category-btn" data-category="private"
+      onclick="filterCategory('private',this)">Koleksi Privat</button>
+  </nav>
+
+  <main class="main-layout">
+    <section>
+      <div class="section-heading">
+        <h2 id="collectionTitle">Koleksi Video Dewasa</h2>
+        <span id="resultCount"></span>
+      </div>
+
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <aside class="sidebar">
+      <h3 id="popularHeading">★ Video Populer</h3>
+      <div id="popularList"></div>
+    </aside>
+  </main>
+</section>
+
+<section id="playerPage">
+  <button class="back-btn" onclick="showGallery()" id="backButton">
+    ← Kembali
+  </button>
+
+  <div class="player-container">
+    <iframe
+      id="videoPlayer"
+      src=""
+      allowfullscreen
+      allow="autoplay; fullscreen; picture-in-picture"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" data-sort="newest">Terbaru</button>
-    <button class="tab" data-sort="trending">Trending</button>
-    <button class="tab" data-sort="oldest">Terlama</button>
-  </div>
-
-  <div class="video-grid" id="videoGrid"></div>
-  <div class="empty" id="emptyMessage">Video tidak ditemukan.</div>
-  <div class="pagination" id="pagination"></div>
-
-</main>
+  <h2 class="player-title" id="playerTitle"></h2>
+  <div class="player-category" id="playerCategory"></div>
+</section>
 
 <footer>
-  <strong>MAXPLAY STREAM</strong><br>
-  Premium Video Gallery<br>
-  © 2026 MAXPLAY STREAM. All Rights Reserved.
+  <p id="footerText">© <span id="year"></span> MAXPLAY HUB. All Rights Reserved.</p>
 </footer>
 
-<!-- POPUP PENAWARAN -->
-<div class="push-overlay" id="pushOverlay">
+<!-- IN-PAGE PUSH -->
+<div id="pushOverlay">
   <div class="push-box">
-    <button class="push-close" onclick="closePush()" aria-label="Tutup">&times;</button>
-    <div class="push-icon">★</div>
-    <h3>Penawaran Spesial</h3>
-    <p>Temukan penawaran menarik dari sponsor kami. Klik tombol di bawah jika ingin melihat penawaran.</p>
-    <button class="offer-btn" onclick="openOffer()">LIHAT PENAWARAN</button>
-    <span class="push-note">Penawaran sponsor • Bisa ditutup kapan saja</span>
-    <div class="push-counter" id="pushCounter"></div>
+    <button class="push-close" onclick="closePush()" aria-label="Close">×</button>
+    <h3 id="pushTitle">Selamat Datang!</h3>
+    <p id="pushDescription">
+      Selamat menikmati koleksi MAXPLAY HUB.
+    </p>
+    <button class="push-continue"
+      onclick="continueFromPush()" id="pushButton">Lanjutkan</button>
   </div>
 </div>
 
 <script>
-const SMARTLINK =
+/* SMARTLINK */
+const SMARTLINK_URL =
 "https://www.profitableratecpmnetwork.com/hh55phupz7?key=035891703dff41ba6e0911050a5989af";
 
+const VIDEOS_PER_PAGE = 8;
+
+/* TRANSLATIONS */
+const translations = {
+  id: {
+    searchPlaceholder:"Cari judul video...",
+    searchButton:"Cari",
+    all:"Semua",
+    story:"Cerita Dewasa",
+    affair:"Perselingkuhan",
+    neighbor:"Tetangga",
+    fantasy:"Fantasi",
+    private:"Koleksi Privat",
+    collection:"Koleksi Video Dewasa",
+    popular:"★ Video Populer",
+    back:"← Kembali",
+    noResults:"Video tidak ditemukan.",
+    videoCount:"video",
+    age:"18+ | Konten ini ditujukan khusus untuk pengunjung dewasa berusia 18 tahun ke atas.",
+    description:"Koleksi video hiburan dewasa pilihan.",
+    welcome:"Selamat Datang!",
+    welcomeText:"Selamat menikmati koleksi MAXPLAY HUB.",
+    continue:"Lanjutkan",
+    footer:"All Rights Reserved."
+  },
+  en: {
+    searchPlaceholder:"Search video titles...",
+    searchButton:"Search",
+    all:"All",
+    story:"Adult Stories",
+    affair:"Affairs",
+    neighbor:"Neighbors",
+    fantasy:"Fantasy",
+    private:"Private Collection",
+    collection:"Adult Video Collection",
+    popular:"★ Popular Videos",
+    back:"← Back",
+    noResults:"No videos found.",
+    videoCount:"videos",
+    age:"18+ | This content is intended exclusively for adult visitors aged 18 and above.",
+    description:"A curated collection of adult entertainment videos.",
+    welcome:"Welcome!",
+    welcomeText:"Enjoy the MAXPLAY HUB collection.",
+    continue:"Continue",
+    footer:"All Rights Reserved."
+  }
+};
+
+/* VIDEO DATA */
 const videos = [
- {id:1,title:"Gairah Ibu Tiri",image:"https://i.ibb.co.com/j9tWNSRK/87e2b5135e36dd52fc23701a613d0ec5.jpg",url:"https://vidara.to/e/YKoI84z0JcYfS",date:16,trend:16},
- {id:2,title:"Rahasia di Balik Malam yang Panjang",image:"https://i.ibb.co.com/qMDYTsbY/ae5557d0a21d9be9169a2019329f8e5d.jpg",url:"https://vidara.to/e/jK9YT12LdMuSy",date:15,trend:15},
- {id:3,title:"Adegan Dewasa yng Penuh Kejutan",image:"https://i.ibb.co.com/4ZsVhJkR/1790091907304.jpg",url:"https://vidara.to/e/Fmceiww0BiSCt",date:14,trend:14},
- {id:4,title:"Ketika Suasana Berubah Jadi Menggoda",image:"https://i.ibb.co.com/Rqw6xhJ/1790091869047.jpg",url:"https://vidara.to/e/W5T1ItJ3Ek9JI",date:13,trend:13},
- {id:5,title:"Momen Intim yang Bikin Deg-degan",image:"https://i.ibb.co.com/4wsHyS8n/1793065681242.jpg",url:"https://vidara.to/e/8os0TAxgXvjn9",date:12,trend:12},
- {id:6,title:"Cerita Malam dengan Sensasi Berbeda",image:"https://i.ibb.co.com/7dfrRv4k/1793129144788.jpg",url:"https://vidara.to/e/RAGNAVK2UPO2i",date:11,trend:11},
- {id:7,title:"Aksi Berani yang Bikin Penasaran",image:"https://i.ibb.co.com/Z6qpYMWZ/IMG-20261104-100544-611.jpg",url:"https://vidara.to/e/6MYufgneOxBof",date:10,trend:10},
- {id:8,title:"Jangan Lewatkan Momen Panas Ini",image:"https://i.ibb.co.com/2H47tZc/IMG-20261104-100540-372.jpg",url:"https://vidara.to/e/SdTDMaDEcUzsy",date:9,trend:9},
- {id:9,title:"Malam Penuh Kejutan yang Bikin Penasaran",image:"https://i.ibb.co.com/3mr8M7v7/1793767600887.jpg",url:"https://vidara.to/e/lTWjsL7GhqE1y",date:8,trend:8},
- {id:10,title:"Momen Menggoda dengan Suasana Berbeda",image:"https://i.ibb.co.com/9mBnCGtS/1793767589103.jpg",url:"https://vidara.to/e/rqu5mnTAhToiD",date:7,trend:7},
- {id:11,title:"Rahasia di Balik Pertemuan Spesial",image:"https://i.ibb.co.com/M52PQp5p/1793767574587.jpg",url:"https://vidara.to/e/Xv58ogfJLLEh2",date:6,trend:6},
- {id:12,title:"Sensasi Malam yang Sulit Dilupakan",image:"https://i.ibb.co.com/0VXctt0x/1793767508529.jpg",url:"https://vidara.to/e/DNUUfuqM6zvmX",date:5,trend:5},
- {id:13,title:"Kisah Dewasa dengan Akhir Tak Terduga",image:"https://i.ibb.co.com/v4gL0StF/1793767490790.jpg",url:"https://vidara.to/e/bAWc4NVlSRoGo",date:4,trend:4},
- {id:14,title:"Momen Istimewa yang Bikin Deg-degan",image:"https://i.ibb.co.com/xKxy1wqZ/1793767469519.jpg",url:"https://vidara.to/e/9b7s8LsHRvdHu",date:3,trend:3},
- {id:15,title:"Suasana Intim yang Penuh Kejutan",image:"https://i.ibb.co.com/v6tCJFCc/1793767451951.jpg",url:"https://vidara.to/e/LJSJcdJH8FtRg",date:2,trend:2},
- {id:16,title:"Cerita Malam yang Bikin Penasaran",image:"https://i.ibb.co.com/DPBQHxhZ/1793767445024.jpg",url:"https://vidara.to/e/SxbLp5o8S8Lh6",date:1,trend:1}
+  {
+    id:1,
+    category:"story",
+    title:{
+      id:"Diajak Ibu Tiri ke Kamar",
+      en:"My Stepmom Invited Me to Her Room"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/5IvS0nMs9v/4oJfT7rSTbguT.jpg",
+    video:"https://vidara.to/e/YKoI84z0JcYfS",
+    popular:true
+  },
+  {
+    id:2,
+    category:"neighbor",
+    title:{
+      id:"Rahasia Panas Tetangga Sebelah",
+      en:"My Neighbor's Secret Affair"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/jGmRdgsbeg/CN1r2Bbduo7db.jpg",
+    video:"https://vidara.to/e/jK9YT12LdMuSy",
+    popular:true
+  },
+  {
+    id:3,
+    category:"affair",
+    title:{
+      id:"Saat Suami Pergi, Dia Datang",
+      en:"When Her Husband Was Away"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/Itg853Ve6Z/sNO2oO7MfMlAn.jpg",
+    video:"https://vidara.to/e/Fmceiww0BiSCt",
+    popular:false
+  },
+  {
+    id:4,
+    category:"story",
+    title:{
+      id:"Godaan Kakak Ipar",
+      en:"My Sister-in-Law's Temptation"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/CKpVKWZBOG/DR5V73Fl7tPuY.jpg",
+    video:"https://vidara.to/e/W5T1ItJ3Ek9JI",
+    popular:false
+  },
+  {
+    id:5,
+    category:"fantasy",
+    title:{
+      id:"Tamu Tengah Malam",
+      en:"The Midnight Visitor"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/uu9rkme7Zu/exsQpgAKc2TEF.jpg",
+    video:"https://vidara.to/e/8os0TAxgXvjn9",
+    popular:false
+  },
+  {
+    id:6,
+    category:"private",
+    title:{
+      id:"Hubungan Rahasia di Balik Pintu",
+      en:"A Secret Behind Closed Doors"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/KOiPH3IoBf/tjXsn2nFzppcH.jpg",
+    video:"https://vidara.to/e/RAGNAVK2UPO2i",
+    popular:false
+  },
+  {
+    id:7,
+    category:"neighbor",
+    title:{
+      id:"Istri Tetangga Menggodaku",
+      en:"My Neighbor's Wife Tempted Me"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/ewphaslxm4/7LMU3D5ywMguy.jpg",
+    video:"https://vidara.to/e/6MYufgneOxBof",
+    popular:false
+  },
+  {
+    id:8,
+    category:"fantasy",
+    title:{
+      id:"Liburan Berdua yang Berbeda",
+      en:"An Unforgettable Private Getaway"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/qpp8Axlaoh/xQcMRwQo8k2Hx.jpg",
+    video:"https://vidara.to/e/SdTDMaDEcUzsy",
+    popular:false
+  },
+  {
+    id:9,
+    category:"story",
+    title:{
+      id:"Terjebak Bersama Wanita Dewasa",
+      en:"Trapped with an Older Woman"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/RRBLePV47K/lJIogCfRfPzvw.jpg",
+    video:"https://vidara.to/e/lTWjsL7GhqE1y",
+    popular:false
+  },
+  {
+    id:10,
+    category:"private",
+    title:{
+      id:"Pengalaman Terlarang Malam Itu",
+      en:"That Forbidden Night"
+    },
+    image:"https://m996yefd.s1q2105.com/thumbnail/Panmqfhqo9/etUB1QOfuqEii.jpg",
+    video:"https://vidara.to/e/rqu5mnTAhToiD",
+    popular:true
+  }
 ];
 
-const perPage=4;
-let currentPage=1;
-let currentSort="newest";
-let currentVideo=null;
-let filteredVideos=[];
-
-const videoGrid=document.getElementById("videoGrid");
-const pagination=document.getElementById("pagination");
-const searchInput=document.getElementById("searchInput");
-const emptyMessage=document.getElementById("emptyMessage");
-
-function getVideos(){
-  let result=[...videos];
-  const keyword=searchInput.value.trim().toLowerCase();
-
-  if(keyword){
-    result=result.filter(video=>
-      video.title.toLowerCase().includes(keyword)
-    );
+/* RANDOM THUMBNAIL ORDER */
+function shuffleArray(array){
+  for(let i=array.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
   }
-
-  if(currentSort==="newest"){
-    result.sort((a,b)=>b.date-a.date);
-  }else if(currentSort==="oldest"){
-    result.sort((a,b)=>a.date-b.date);
-  }else if(currentSort==="trending"){
-    result.sort((a,b)=>a.trend-b.trend);
-  }
-
-  return result;
 }
 
-function renderVideos(){
-  filteredVideos=getVideos();
+const displayVideos=[...videos];
+shuffleArray(displayVideos);
 
-  const totalPages=Math.ceil(filteredVideos.length/perPage);
-  if(currentPage>totalPages)currentPage=Math.max(1,totalPages);
+/* STATE */
+let currentLanguage=localStorage.getItem("maxplayLanguage")||"id";
+if(!translations[currentLanguage]) currentLanguage="id";
 
-  const start=(currentPage-1)*perPage;
-  const pageVideos=filteredVideos.slice(start,start+perPage);
+let currentCategory="all";
+let currentPage=1;
+let searchTerm="";
+let currentVideo=null;
 
-  videoGrid.innerHTML="";
-  emptyMessage.style.display=pageVideos.length?"none":"block";
+function getTitle(video){
+  return video.title[currentLanguage]||video.title.id;
+}
 
-  pageVideos.forEach(video=>{
-    const card=document.createElement("article");
-    card.className="video-card";
-    card.innerHTML=`
-      <div class="thumb">
-        <img src="${video.image}" alt="${video.title}" loading="lazy">
-        <div class="play-icon"><span>▶</span></div>
-      </div>
-      <div class="video-info">
-        <h3>${video.title}</h3>
-        <div class="video-meta">
-          <span>VIDEO ${String(video.id).padStart(2,"0")}</span>
-          <b>▶ TONTON</b>
-        </div>
-      </div>
-    `;
-    card.addEventListener("click",()=>playVideo(video.id));
-    videoGrid.appendChild(card);
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* LANGUAGE */
+function setLanguage(language){
+  if(!translations[language]) return;
+
+  currentLanguage=language;
+  localStorage.setItem("maxplayLanguage",language);
+
+  document.documentElement.lang=language;
+
+  document.getElementById("langID").classList.toggle("active",language==="id");
+  document.getElementById("langEN").classList.toggle("active",language==="en");
+
+  const t=translations[language];
+
+  document.getElementById("searchInput").placeholder=t.searchPlaceholder;
+  document.getElementById("searchButton").textContent=t.searchButton;
+  document.getElementById("heroDescription").textContent=t.description;
+  document.getElementById("collectionTitle").textContent=t.collection;
+  document.getElementById("popularHeading").textContent=t.popular;
+  document.getElementById("backButton").textContent=t.back;
+  document.getElementById("ageNotice").textContent=t.age;
+  document.getElementById("pushTitle").textContent=t.welcome;
+  document.getElementById("pushDescription").textContent=t.welcomeText;
+  document.getElementById("pushButton").textContent=t.continue;
+
+  document.querySelectorAll(".category-btn").forEach(button=>{
+    const category=button.dataset.category;
+    button.textContent=t[category];
+    button.classList.toggle("active",category===currentCategory);
   });
 
-  document.getElementById("totalVideos").textContent=
-    filteredVideos.length+" VIDEO";
+  renderVideos();
+  renderPopular();
 
-  renderPagination(totalPages);
+  if(currentVideo){
+    document.getElementById("playerTitle").textContent=getTitle(currentVideo);
+    document.getElementById("playerCategory").textContent=t[currentVideo.category];
+  }
 }
 
-function renderPagination(totalPages){
-  pagination.innerHTML="";
-  if(totalPages<=1)return;
+/* FILTER */
+function getFilteredVideos(){
+  return displayVideos.filter(video=>{
+    const categoryMatch=
+      currentCategory==="all"||video.category===currentCategory;
 
-  const prev=document.createElement("button");
-  prev.className="page-btn";
-  prev.textContent="‹";
-  prev.disabled=currentPage===1;
-  prev.onclick=()=>{
-    currentPage--;
-    renderVideos();
-  };
-  pagination.appendChild(prev);
+    const title=getTitle(video).toLowerCase();
+    const otherTitle=video.title[currentLanguage==="id"?"en":"id"].toLowerCase();
+    const searchMatch=
+      title.includes(searchTerm)||
+      otherTitle.includes(searchTerm)||
+      video.category.toLowerCase().includes(searchTerm);
 
-  for(let i=1;i<=totalPages;i++){
-    const button=document.createElement("button");
-    button.className="page-btn"+(i===currentPage?" active":"");
-    button.textContent=i;
-    button.onclick=()=>{
-      currentPage=i;
-      renderVideos();
-    };
-    pagination.appendChild(button);
+    return categoryMatch&&searchMatch;
+  });
+}
+
+/* VIDEO GRID */
+function renderVideos(){
+  const grid=document.getElementById("videoGrid");
+  const pagination=document.getElementById("pagination");
+  const resultCount=document.getElementById("resultCount");
+  const t=translations[currentLanguage];
+
+  const filtered=getFilteredVideos();
+  const totalPages=Math.ceil(filtered.length/VIDEOS_PER_PAGE);
+
+  if(currentPage>totalPages&&totalPages>0) currentPage=totalPages;
+
+  const start=(currentPage-1)*VIDEOS_PER_PAGE;
+  const pageVideos=filtered.slice(start,start+VIDEOS_PER_PAGE);
+
+  resultCount.textContent=filtered.length+" "+t.videoCount;
+
+  if(pageVideos.length===0){
+    grid.innerHTML='<div class="empty-message">'+t.noResults+'</div>';
+  }else{
+    grid.innerHTML=pageVideos.map(video=>`
+      <article class="video-card" data-video-id="${video.id}">
+        <div class="thumb-wrap">
+          <img
+            src="${escapeHTML(video.image)}"
+            alt="${escapeHTML(getTitle(video))}"
+            loading="lazy"
+            onerror="this.style.opacity='.25'">
+          <div class="play-icon"><span>▶</span></div>
+        </div>
+        <div class="video-info">
+          <h3>${escapeHTML(getTitle(video))}</h3>
+          <span class="video-category">${escapeHTML(t[video.category])}</span>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll(".video-card").forEach(card=>{
+      card.addEventListener("click",()=>{
+        const video=videos.find(v=>v.id===Number(card.dataset.videoId));
+        if(video) openVideo(video);
+      });
+    });
   }
 
-  const next=document.createElement("button");
-  next.className="page-btn";
-  next.textContent="›";
-  next.disabled=currentPage===totalPages;
-  next.onclick=()=>{
-    currentPage++;
-    renderVideos();
-  };
-  pagination.appendChild(next);
+  pagination.innerHTML="";
+
+  if(totalPages>1){
+    const prev=document.createElement("button");
+    prev.textContent="‹";
+    prev.disabled=currentPage===1;
+    prev.onclick=()=>changePage(currentPage-1);
+    pagination.appendChild(prev);
+
+    for(let i=1;i<=totalPages;i++){
+      const button=document.createElement("button");
+      button.textContent=i;
+      if(i===currentPage) button.classList.add("active");
+      button.onclick=()=>changePage(i);
+      pagination.appendChild(button);
+    }
+
+    const next=document.createElement("button");
+    next.textContent="›";
+    next.disabled=currentPage===totalPages;
+    next.onclick=()=>changePage(currentPage+1);
+    pagination.appendChild(next);
+  }
 }
 
-searchInput.addEventListener("input",()=>{
+/* PAGINATION */
+function changePage(page){
+  currentPage=page;
+  renderVideos();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* CATEGORY */
+function filterCategory(category,button){
+  currentCategory=category;
+  currentPage=1;
+
+  document.querySelectorAll(".category-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn===button);
+  });
+
+  renderVideos();
+}
+
+/* SEARCH */
+function searchVideos(event){
+  event.preventDefault();
+  searchTerm=document.getElementById("searchInput").value.trim().toLowerCase();
   currentPage=1;
   renderVideos();
-});
+}
 
-document.querySelectorAll(".tab").forEach(tab=>{
-  tab.addEventListener("click",()=>{
-    document.querySelectorAll(".tab").forEach(item=>item.classList.remove("active"));
-    tab.classList.add("active");
-    currentSort=tab.dataset.sort;
-    currentPage=1;
-    renderVideos();
+/* POPULAR */
+function renderPopular(){
+  const list=document.getElementById("popularList");
+  const t=translations[currentLanguage];
+  const popular=displayVideos.filter(video=>video.popular);
+
+  list.innerHTML=popular.map(video=>`
+    <div class="popular-item" data-video-id="${video.id}">
+      <img src="${escapeHTML(video.image)}"
+        alt="${escapeHTML(getTitle(video))}" loading="lazy">
+      <div>
+        <strong>${escapeHTML(getTitle(video))}</strong>
+        <small>${escapeHTML(t[video.category])}</small>
+      </div>
+    </div>
+  `).join("");
+
+  list.querySelectorAll(".popular-item").forEach(item=>{
+    item.addEventListener("click",()=>{
+      const video=videos.find(v=>v.id===Number(item.dataset.videoId));
+      if(video) openVideo(video);
+    });
   });
-});
+}
 
-/* SMARTLINK DAN VIDEO */
-function playVideo(id){
-  const video=videos.find(v=>v.id===id);
-  if(!video)return;
-
+/* PLAYER */
+function openVideo(video){
   currentVideo=video;
 
-  // Buka Smartlink dari klik pengunjung.
-  window.open(SMARTLINK,"_blank");
+  // Buka smartlink saat pengunjung memilih video.
+  window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
 
-  document.getElementById("videoPlayer").src=video.url;
-  document.getElementById("playerTitle").textContent=video.title;
-  document.getElementById("playerNumber").textContent=
-    "VIDEO "+String(video.id).padStart(2,"0");
+  document.getElementById("galleryPage").style.display="none";
+  document.getElementById("playerPage").style.display="block";
 
-  document.getElementById("playerBox").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  document.getElementById("videoPlayer").src=video.video;
+  document.getElementById("playerTitle").textContent=getTitle(video);
+  document.getElementById("playerCategory").textContent=
+    translations[currentLanguage][video.category];
 
-  // Setiap video baru dimulai dengan jatah popup.
-  startPushAfterVideo();
+  history.pushState({page:"player"},"","#watch");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function openVideo(){
-  if(!currentVideo){
-    alert("Pilih video terlebih dahulu.");
-    return;
+function showGallery(){
+  document.getElementById("videoPlayer").src="";
+  document.getElementById("playerPage").style.display="none";
+  document.getElementById("galleryPage").style.display="block";
+  currentVideo=null;
+
+  if(location.hash==="#watch"){
+    history.replaceState({page:"gallery"},"",
+      location.pathname+location.search);
   }
-  window.open(currentVideo.url,"_blank");
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function shareVideo(){
-  if(!currentVideo){
-    alert("Pilih video terlebih dahulu.");
-    return;
-  }
+window.addEventListener("popstate",()=>{
+  showGallery();
+});
 
-  const shareUrl=currentVideo.url;
-
-  if(navigator.share){
-    navigator.share({
-      title:currentVideo.title,
-      url:shareUrl
-    }).catch(()=>{});
-  }else if(navigator.clipboard){
-    navigator.clipboard.writeText(shareUrl)
-      .then(()=>alert("Link video berhasil disalin."));
-  }else{
-    prompt("Salin link video ini:",shareUrl);
-  }
-}
-
-function fullscreenPlayer(){
-  const frame=document.getElementById("videoFrame") || document.getElementById("playerFrame");
-
-  if(frame.requestFullscreen){
-    frame.requestFullscreen();
-  }else if(frame.webkitRequestFullscreen){
-    frame.webkitRequestFullscreen();
-  }
-}
-
-/* POPUP: MAKSIMAL 5 KALI PER VIDEO */
-const pushOverlay=document.getElementById("pushOverlay");
-const pushCounter=document.getElementById("pushCounter");
-
-const MAX_POPUPS=5;
-const POPUP_DELAY=5000;
-
+/* IN-PAGE PUSH */
 let pushTimer=null;
-let videoSelected=false;
-let popupCount=0;
+let pushInitialTimer=null;
 
 function showPush(){
-  if(!videoSelected)return;
-  if(popupCount>=MAX_POPUPS)return;
+  if(sessionStorage.getItem("maxplayPushClosed")) return;
 
-  popupCount++;
+  // Jangan tampilkan pop-up saat pengunjung sedang menonton video.
+  if(currentVideo) return;
 
-  pushCounter.textContent="";
-
-  pushOverlay.classList.add("show");
-}
-
-function schedulePush(){
-  clearTimeout(pushTimer);
-
-  if(!videoSelected)return;
-  if(popupCount>=MAX_POPUPS)return;
-
-  pushTimer=setTimeout(showPush,POPUP_DELAY);
-}
-
-function startPushAfterVideo(){
-  clearTimeout(pushTimer);
-
-  popupCount=0;
-  videoSelected=true;
-
-  pushOverlay.classList.remove("show");
-
-  schedulePush();
+  document.getElementById("pushOverlay").style.display="flex";
 }
 
 function closePush(){
-  window.open(SMARTLINK,"_blank");
-  pushOverlay.classList.remove("show");
-  schedulePush();
+  document.getElementById("pushOverlay").style.display="none";
+
+  // Simpan status penutupan selama sesi browser.
+  sessionStorage.setItem("maxplayPushClosed","1");
+
+  clearTimeout(pushInitialTimer);
+  clearInterval(pushTimer);
 }
 
-function openOffer(){
-  window.open(SMARTLINK,"_blank");
-  pushOverlay.classList.remove("show");
-  schedulePush();
+function continueFromPush(){
+  // Buka smartlink melalui klik langsung pengunjung.
+  window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");
+
+  // Setelah tombol ditekan, tutup pop-up.
+  closePush();
 }
 
-pushOverlay.addEventListener("click",function(event){
-  if(event.target===pushOverlay){
-    pushOverlay.classList.remove("show");
-    schedulePush();
+/* Muncul pertama kali setelah 8 detik */
+pushInitialTimer=setTimeout(()=>{
+  showPush();
+},8000);
+
+/* Coba tampilkan kembali setiap 20 detik jika belum ditutup */
+pushTimer=setInterval(()=>{
+  if(!sessionStorage.getItem("maxplayPushClosed")){
+    showPush();
+  }else{
+    clearInterval(pushTimer);
   }
-});
+},20000);
 
+/* INITIALIZE */
+document.getElementById("year").textContent=new Date().getFullYear();
+
+setLanguage(currentLanguage);
 renderVideos();
+renderPopular();
 </script>
-
-<!-- POPUNDER ADSTERRA -->
-<script src="https://pl31329010.profitableratecpmnetwork.com/0d/46/4d/0d464d59339b563e7d92eec0076a9552.js"></script>
 
 </body>
 </html>
